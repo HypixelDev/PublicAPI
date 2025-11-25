@@ -61,6 +61,7 @@ Transports will also have dependencies where required.
 
 ### Contributing
 
-When contributing changes to the Java API please provide as much detail on the changes and the reasons for them. We will
+When contributing changes to the Java API please provide as much detail on the changes and the reasons for them.
 
-not accept changes that have no meaningful contribution to the project.
+We will not accept changes that have no meaningful contribution to the project.
+
