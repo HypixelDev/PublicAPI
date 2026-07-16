@@ -161,6 +161,11 @@ public class HypixelAPI {
         return get(true, CountsReply.class, "counts");
     }
 
+    public CompletableFuture<ResourcePackReply> getResourcePacks() {
+        return get(false, ResourcePackReply.class, "resources/packs",null, 5L);
+    }
+
+
     /**
      * Gets the current status of the player with information about the server they are in
      * at that moment.
@@ -206,6 +211,28 @@ public class HypixelAPI {
     public CompletableFuture<IPetRepository> getPetRepository() {
         return getResource(ResourceType.VANITY_PETS)
                 .thenApply(PetRepositoryImpl::new);
+    }
+
+    /**
+     * @param profile Profile ID of which you are requesting the Garden for.
+     * @return the future
+     */
+    public CompletableFuture<SkyBlockGardenReply> getSkyBlockGarden(String profile) {
+        return get(true, SkyBlockGardenReply.class, "skyblock/garden",
+                HTTPQueryParams.create()
+                        .add("profile", profile)
+        );
+    }
+
+    /**
+     * @param profile Profile ID of which you are requesting the Museum for.
+     * @return the future
+     */
+    public CompletableFuture<SkyBlockMuseumReply> getSkyblockMuseum(String profile) {
+        return get(true, SkyBlockMuseumReply.class, "skyblock/museum",
+                HTTPQueryParams.create()
+                        .add("profile", profile)
+        );
     }
 
     public CompletableFuture<SkyBlockProfileReply> getSkyBlockProfile(String profile) {
